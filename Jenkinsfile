@@ -50,5 +50,22 @@ pipeline {
                 echo 'All application tests passed!'
             }
         }
+        stage('Deploy') {
+            agent {
+                label 'deploy-agent'
+            }
+
+            steps {
+                echo 'Deploying application to Nginx'
+
+                unstash 'build-output'
+
+                sh 'cp dist/* /usr/share/nginx/html/'
+
+                sh 'ls -l /usr/share/nginx/html/'
+
+                echo 'Application deployed successfully!'
+            }
+        }
     }
 }
