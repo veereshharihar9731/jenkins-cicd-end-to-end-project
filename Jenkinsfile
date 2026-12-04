@@ -25,6 +25,7 @@ pipeline {
                 sh 'ls -l dist/'
 
                 stash name: 'build-output', includes: 'dist/**'
+		archiveArtifacts artifacts: 'dist/**', fingerprint: true
 
                 echo 'Build completed and output transferred!'
             }
