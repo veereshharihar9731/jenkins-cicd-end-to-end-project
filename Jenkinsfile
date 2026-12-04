@@ -24,7 +24,29 @@ pipeline {
 
                 sh 'ls -l dist/'
 
-                echo 'Build completed successfully!'
+                stash name: 'build-output', includes: 'dist/**'
+
+                echo 'Build completed and output transferred!'
+            }
+        }
+
+        stage('Test') {
+            agent {
+                label 'test-agent'
+            }
+
+            steps {
+                echo 'Running tests on Test-Agent'
+
+                unstash 'build-output'
+
+                sh 'pwd'
+                sh 'ls -l dist/'
+                sh 'test -s dist/index.html'
+                sh 'test -s dist/build-info.txt'
+                sh 'grep -q "Middleware Operations Dashboard" dist/index.html'
+
+                echo 'All application tests passed!'
             }
         }
     }
